@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tfz Netzwerkbaum 2026</title>
+<style>
+/* VOICE: warm, persönlich, festlich ohne Kitsch; ein Dankeschön ans Netzwerk
+   IDEA: ein Weihnachtsbaum, der aus dem tfz-Netzwerk selbst besteht: jedes Licht ein Event, ein Mitglied, ein Mensch, ein Wunsch
+   PICTURE: grosser Lichterbaum als Netzwerkgraph in der Winternacht, antippbar, mit Stern = Community
+   COLOUR and TYPE: tiefes tfz-Blau als Nacht, tfz-Rot für die grossen Momente, Gold nur für Wünsche und Stern; Gill Sans MT, Ersatz Arial; Buttons und Labels eckig mit tfz-Diagonale
+   LAYOUT: Titel oben, Baum mit Infokarte daneben (mobil: Karte als Blatt unten), dann Zahlen, Rückblick, Menschen, Wünsche, Gruss */
+:root{color-scheme:dark;--bg:#13163a;--bg2:#1b1f4b;--line:#2d3266;--ink:#f6f3ee;--mut:#b8bbd8;--red:#af1333;--redl:#ff5a76;--gold:#ffd27a;--rose:#ffb8c8;--sky:#a8c6ff;--wht:#fff4e0}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gill Sans MT","Gill Sans",Arial,sans-serif;overflow-x:clip}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-block:20px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1240px;margin:0 auto}
+.logo{display:inline-flex}
+.logo img{height:44px;width:auto;display:block}
+.tag{color:var(--mut);font-size:15px}
+h1,h2{font-family:inherit;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;margin:0 0 6px;font-weight:600;line-height:1.25}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:62ch;margin:0}
+.hero{padding-top:clamp(20px,3vw,40px);padding-bottom:12px}
+.legend{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 26px 0 14px;border:0;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.chip:hover{background:rgba(255,255,255,.18)}
+.chip i{width:11px;height:11px;border-radius:50%;display:inline-block;box-shadow:0 0 10px currentColor}
+.chip[aria-pressed=true]{background:var(--red)}
+.chip:focus-visible,.btn:focus-visible,.node:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(16px,3vw,40px);align-items:center;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 24px}
+.fig{position:relative;aspect-ratio:1/1;max-height:82vh;width:100%;margin:0 auto}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node,.gifts{cursor:pointer;outline:none}
+.gift{transition:transform .3s ease;transform-box:fill-box;transform-origin:bottom center}
+.gifts:hover .gift,.gifts:focus-visible .gift{transform:translateY(-4px)}
+.gifts:focus-visible{outline:3px solid var(--gold)}
+.node .core,.node .halo{transition:opacity .7s ease,transform .7s ease;transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(.2)}
+.lit .node .core{opacity:1;transform:none;transition-delay:var(--d)}
+.lit .node .halo{opacity:.55;transform:none;transition-delay:var(--d);animation:tw 3.2s ease-in-out var(--t) infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:.8}}
+.edges line{stroke:#c9d4ff;stroke-opacity:0;stroke-width:1;transition:stroke-opacity 2s ease 1.2s}
+.lit .edges line{stroke-opacity:.16}
+.deco circle{opacity:0;transition:opacity 2s ease 1.6s}
+.lit .deco circle{opacity:1}
+.node.sel .ring{opacity:1}
+.ring{opacity:0;fill:none;stroke:#fff;stroke-width:2}
+.dim .node:not(.on){opacity:.15}
+.node{transition:opacity .4s}
+.card{background:#fff;color:#2C3059;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.25);position:relative}
+.card h3{color:#2C3059;font-weight:700}
+.card .meta{color:var(--red)!important;font-weight:700}
+.card .hint{color:#5b5f80}
+.card img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.card .in{padding:20px 22px 22px}
+.kind{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.kind i{width:9px;height:9px;border-radius:50%}
+.card p{margin:8px 0 0}
+.card .meta{color:var(--mut);font-size:15px;margin:0}
+.x{display:none}
+.hint{color:var(--mut);font-size:15px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 40px 0 22px;border:0;background:var(--red);color:#fff;font:inherit;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%);transition:background .2s}
+.btn:hover{background:#8f0f29}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.nums div{background:var(--bg);padding:22px 18px}
+.nums b{display:block;font-family:Cabin,Arial,sans-serif;font-size:clamp(30px,3.4vw,44px);font-weight:600;color:var(--wht);line-height:1;white-space:nowrap}
+.nums span{color:var(--mut);font-size:15px;display:block;margin-top:8px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.navb{display:flex;gap:8px}
+.navb button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.gal figure{flex:0 0 clamp(260px,32vw,380px);margin:0;scroll-snap-align:start;background:var(--bg2);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.gal img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.gal figcaption{padding:14px 16px 16px;font-size:15px;color:var(--mut)}
+.gal figcaption b{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pcol{background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pcol img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.pcol .in{padding:20px 22px}
+.pcol ul{list-style:none;padding:0;margin:10px 0 0}
+.pcol li{padding:10px 0;border-top:1px solid var(--line)}
+.pcol li span{color:var(--mut);display:block;font-size:15px}
+.wishhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
+.note{font-size:15px;color:var(--mut);margin:12px 0 0}
+.wishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.wish{background:#fff;color:#2C3059;padding:20px 22px 18px;position:relative;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.wish::before{content:"";position:absolute;top:18px;right:18px;width:12px;height:12px;background:var(--red);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);}
+.wish q{quotes:"«" "»";font-size:18px;line-height:1.4;display:block;padding-right:18px}
+.wish span{display:block;color:var(--red);font-weight:700;font-size:14px;margin-top:10px}
+.preview{display:inline-block;font-size:14px;color:var(--gold);border:1px dashed rgba(255,210,122,.5);border-radius:8px;padding:6px 10px;margin-bottom:16px}
+.closing{text-align:center;padding-block:clamp(48px,7vw,96px)}
+.closing h2{font-size:clamp(32px,4.4vw,48px);max-width:18ch;margin:0 auto 16px}
+.closing p{color:var(--mut);max-width:56ch;margin:0 auto}
+.closing .sig{color:var(--ink);font-weight:600;margin-top:22px;font-size:19px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;max-width:1240px;margin:0 auto}
+@media(max-width:1000px){.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+ .stage{grid-template-columns:minmax(0,1fr)}
+ .fig{max-height:none}
+ #card{position:fixed;left:10px;right:10px;bottom:10px;z-index:20;max-height:72vh;overflow:auto;transform:translateY(120%);transition:transform .35s ease}
+ #card.open{transform:none}
+ .x{display:flex;position:absolute;top:0;right:0;width:48px;height:48px;border:0;background:var(--bg);color:#fff;font-size:22px;align-items:center;justify-content:center;cursor:pointer}
+ .people,.wishhead{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.tag{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="band">
+  <a class="logo" href="https://www.technologieforumzug.ch"><img src="img/logo-weiss.png" alt="tfz Technologie Forum Zug"></a>
+  <span class="tag">Weihnachtsgruss 2026</span>
+</header>
+<main>
+  <section class="band hero wrap">
+    <h1>Dank Dir leuchtete das tfz im 2026</h1>
+    <p class="lead">Jedes Licht an diesem Baum steht für einen Event, ein neues Mitglied oder einen Menschen, der das tfz 2026 geprägt hat. Tippe auf ein Licht und entdecke, was wir zusammen erlebt haben.</p>
+    <div class="legend" id="legend"></div>
+  </section>
+  <div class="stage">
+    <div class="fig" id="fig"><svg id="tree" viewBox="0 0 1000 1000" role="group" aria-label="Netzwerkbaum mit den Lichtern des Jahres 2026"></svg></div>
+    <aside class="card" id="card" aria-live="polite"></aside>
+  </div>
+
+  <section class="band wrap" id="wunsch" aria-labelledby="h-wunsch">
+    <div class="wishhead">
+      <div>
+        <h2 id="h-wunsch">Was wünschst Du dem Netzwerk für 2027?</h2>
+        <p class="lead">Häng Deinen Wunsch an unseren Baum. Er erscheint als goldener Stern zwischen den Lichtern, damit das ganze Netzwerk ihn sieht.</p>
+      </div>
+      <div>
+        <a class="btn" id="formbtn" href="#wunsch">Wunsch an den Baum hängen</a>
+        <p class="note" id="formnote">Wir schauen jeden Wunsch an und hängen ihn innert eines Arbeitstags auf. Mit Deinem Einverständnis erscheint er mit Initialen oder Namen und, wenn Du möchtest, mit Deinem Unternehmen. Wünsche sammeln wir bis am 23. Dezember.</p>
+      </div>
+    </div>
+    <div id="wishpreview"></div>
+    <div class="wishes" id="wishes"></div>
+  </section>
+
+  <section class="band closing">
+    <h2>Frohe Festtage und einen inspirierten Start ins 2027</h2>
+    <p>Danke, dass Du 2026 Teil des tfz warst. Ohne die vielen Gespräche, Fragen und Ideen aus dem Netzwerk würde dieser Baum nicht leuchten. Wir freuen uns auf ein Wiedersehen im neuen Jahr.</p>
+    <p class="sig">Dein tfz-Team</p>
+  </section>
+</main>
+<footer class="band">
+  <span>Technologie Forum Zug · Hinterbergstrasse 24 · 6312 Steinhausen</span>
+  <a href="https://www.technologieforumzug.ch">technologieforumzug.ch</a>
+</footer>
+
+<script>
+{
+const FORM_URL = 'https://forms.gle/FK7N6pbpVsNDqpNTA'; // Link zum Google-Formular, sobald es steht
+const PREVIEW = false; // Hinweis auf Beispielwünsche, vor dem Start auf false
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const KINDS = {
+  gross:   {label:'Grosse Momente', col:'#ff5a76', r:15},
+  fach:    {label:'Fachevents', col:'#fff4e0', r:8},
+  mitglied:{label:'Neue Mitglieder', col:'#ffb8c8', r:8},
+  mensch:  {label:'Menschen', col:'#a8c6ff', r:9},
+  sponsor: {label:'Sponsoren', col:'#e9edff', r:11},
+  wunsch:  {label:'Wünsche für 2027', col:'#ffd27a', r:9}
+};
+
+const NB = ['Quantum-Safe Cryptography','Inspiration als Produktivitätsfaktor','Bildung und Innovation','ETH Learning Factory','Datensouveränität','KI Buzzwords vs. Substanz','Wert des Menschen in KI-Zeiten','Marktausblick 2027'];
+const CI = ['Humanoide in der Produktion','Wertorientiertes Pricing in Medtech','Smart Manufacturing in der Pharma','Cyber Security & KI','Physical AI','Wachstum & Daten','Regional HQ Zug','Zukunft der Medizinrobotik'];
+const MEM = [['Coditive AG','Aktivmitglied'],['Ongoing GmbH','Aktivmitglied'],['Sanofi','Aktivmitglied'],['Stemline','Aktivmitglied'],['Altorfer Engineering','Associate'],['Sharp DX','Associate'],['botts.ai','Pre-Selected'],['brandt.codes','Pre-Selected'],['Fashion Genius','Pre-Selected'],['Saphirion','Pre-Selected'],['SymBioVault','Pre-Selected'],['Voicy','Pre-Selected'],['Wealthior Group','Pre-Selected'],['Coorpix','Start-Up'],['HSLU Technik & Architektur','']];
+
+const SPONSORS = []; // [{t:'Name', txt:'Dankeschön', img:'logo-datei'}]
+const BASE = [
+  {k:'gross', t:'tfz Start-Up Insights 2026', d:'28. Januar 2026 · Fokus Robotik', txt:'Internationale Start-ups trafen auf etablierte Expertinnen und Experten und Gäste aus der Region, um den Technologietransfer aktiv voranzutreiben.', img:'sui-robotik'},
+  {k:'gross', t:'Zuger JungUnternehmerpreis 2026', d:'31. März 2026 · Gemeindesaal Steinhausen', txt:'Über 300 Gäste machten den Abend zum Rekord und feierten acht mutige Start-ups. Gewonnen hat 3D Nexum.', img:'jup-sieger'},
+  {k:'gross', t:'tfz Innovation Inside Pharma', d:'3. September 2026', txt:'«Life-Science Standort Schweiz: Exzellenz sichern oder Erosion zulassen?» Ein ungeschönter Blick auf globale Bedrohungen und auf das grosse Potenzial heimischer Innovationen.', img:'iip'},
+  {k:'gross', t:'Zuger Innovationstag 2026', d:'15. September 2026 · ICC von Siemens · ausverkauft', txt:'KI, die Ernten steuert, Bauteile, die vor ihrem eigenen Ausfall warnen, und Sprachmodelle mit überraschender emotionaler Intelligenz. Die Frage des Tages: Wie viel von unserer Welt ist morgen noch überraschend?', img:'zit-vr'},
+  ...NB.map(t => ({k:'fach', t, d:'tfz Network Breakfast', txt:'Einer von 8 Network Breakfasts im Jahr 2026.', img: t==='Wert des Menschen in KI-Zeiten' ? 'nb-referat' : ''})),
+  ...CI.map(t => ({k:'fach', t, d:'tfz Cluster Insights', txt:'Ein Ausschnitt aus 15 Cluster Insights im Jahr 2026.'})),
+  {k:'fach', t:'3 Morgenimpulse Innovation', d:'2026', txt:'Kurze Impulse zum Start in den Tag.'},
+  {k:'fach', t:'Über 30 Partner-Events', d:'im tfz-Eventkalender', txt:'Veranstaltungen aus dem Netzwerk, die wir 2026 gerne weitergetragen haben.'},
+  ...MEM.map(([t,c]) => ({k:'mitglied', t, d:'Neues Mitglied 2026'+(c?' · '+c:''), txt:'Herzlich willkommen im tfz!'})),
+  {k:'mensch', t:'Saskia Knoll', d:'Neu im tfz-Team', txt:'Seit 2026 unsere Office- und Event Managerin. Herzlich willkommen!'},
+  {k:'mensch', t:'Patrizia', d:'Abschied nach 9 Jahren', txt:'Neun Jahre lang hat Patrizia als Event- und Officemanagerin das tfz mitgeprägt. Danke für alles!', img:'patrizia'},
+  {k:'mensch', t:'Thomas Meier, InfoGuard', d:'Neu im Vorstand', txt:'Herzlich willkommen im Vorstand!', img:'vorstand'},
+  {k:'mensch', t:'Beat Vanza, Siemens Smart Infrastructure', d:'Neu im Vorstand', txt:'Herzlich willkommen im Vorstand!'},
+  {k:'mensch', t:'Cornelia Gnädinger, Sanofi', d:'Neu im Clustermanagement', txt:'Neu im Co-Clustermanagement des Pharma Clusters.'},
+  {k:'mensch', t:'Christian Keller, SHL Medical', d:'Neu im Clustermanagement', txt:'Neu im Co-Clustermanagement des Medical Clusters.'},
+  {k:'mensch', t:'Anita Schnyder, Vertex', d:'Danke', txt:'Danke für Dein Engagement im Clustermanagement des Pharma Clusters.'},
+  {k:'mensch', t:'Sara Käch, BMS', d:'Danke', txt:'Danke für Dein Engagement im Clustermanagement des Pharma Clusters.'},
+  ...SPONSORS.map(p => ({k:'sponsor', d:'Sponsor 2026', ...p})),
+  {k:'mensch', t:'Hilmar Ehlert', d:'Danke', txt:'Danke für Dein Engagement im Clustermanagement des Medical Clusters.'}
+];
+
+const GAL = [
+  ['sui-robotik','tfz Start-Up Insights','Robotik zum Anfassen, 28. Januar'],
+  ['sui-buehne','tfz Start-Up Insights','Start-up-Pitch auf der Bühne'],
+  ['jup-pitch','Zuger JungUnternehmerpreis','Pitch vor über 300 Gästen, 31. März'],
+  ['jup-sieger','Zuger JungUnternehmerpreis','Die drei Erstplatzierten, Sieger 3D Nexum'],
+  ['iip','tfz Innovation Inside Pharma','Life-Science Standort Schweiz, 3. September'],
+  ['pharma-insights','Pharma Cluster Insights','Austausch nach dem Input'],
+  ['kulissen-dreh','Hinter den Kulissen','Videodreh für den Zuger Innovationstag'],
+  ['kulissen-team','Hinter den Kulissen','Vorbereitungen für den Zuger Innovationstag'],
+  ['zit-saal','Zuger Innovationstag','Komplett ausverkauft, 15. September'],
+  ['zit-referat','Zuger Innovationstag','«Alles fliesst»'],
+  ['zit-vr','Zuger Innovationstag','Technologie zum Ausprobieren'],
+  ['nb-referat','tfz Network Breakfast','«Was bin ich noch wert, wenn die Maschine das kann?»'],
+  ['nb-apero','tfz Network Breakfast','Die Gespräche danach'],
+  ['ict-insights','ICT Cluster Insights','Volles Haus beim Thema KI'],
+  ['gv','Generalversammlung','Danke an unsere Clustermanager'],
+  ['vorstand','Generalversammlung','Neue Vorstandsmitglieder'],
+  ['patrizia','Abschied','Danke, Patrizia, für 9 Jahre tfz']
+];
+
+/* Formular */
+const fb = document.getElementById('formbtn');
+if (FORM_URL) { fb.href = FORM_URL; fb.target = '_blank'; fb.rel = 'noopener'; }
+else fb.addEventListener('click', e => { e.preventDefault(); document.getElementById('formnote').textContent = 'Das Formular wird zum Start am 7. Dezember hier verlinkt.'; });
+
+/* Baum */
+const svg = document.getElementById('tree');
+const card = document.getElementById('card');
+const TIERS = [{y0:150,y1:400,w:190},{y0:310,y1:640,w:310},{y0:540,y1:880,w:430}];
+const inside = (x,y,m=18) => TIERS.some(t => y>=t.y0+m && y<=t.y1-m*0.6 && Math.abs(x-500) <= t.w*(y-t.y0)/(t.y1-t.y0) - m);
+function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+function place(items){
+  const R = rng(2026), pts = [];
+  let md = Math.max(30, Math.min(80, 520/Math.sqrt(items.length)));
+  for (const it of items){
+    const need = it.k==='gross' ? md*1.5 : md;
+    let tries = 0, ok = false, x, y;
+    while(!ok){
+      x = 80 + R()*840; y = 140 + R()*740;
+      ok = inside(x,y) && pts.every(p => Math.hypot(p.x-x,p.y-y) >= Math.max(need, p.k==='gross'?md*1.3:0));
+      if (++tries > 1500){ md *= 0.92; tries = 0; }
+    }
+    pts.push({...it, x, y});
+  }
+  return pts;
+}
+
+let nodes = [], selected = -1, filter = '';
+function draw(wishes){
+  const items = [...BASE, ...wishes.map(w => ({k:'wunsch', t:w.text, d:[w.name,w.firma].filter(Boolean).join(', '), txt:''}))];
+  // grosse Momente zuerst, damit sie Platz haben; Wünsche zuletzt, damit neue Wünsche nichts verschieben
+  const order = [...items.filter(i=>i.k==='gross'), ...items.filter(i=>i.k!=='gross'&&i.k!=='wunsch'), ...items.filter(i=>i.k==='wunsch')];
+  nodes = place(order);
+  const edges = new Set(), E = [];
+  nodes.forEach((a,i) => {
+    nodes.map((b,j) => [j, Math.hypot(a.x-b.x,a.y-b.y)]).filter(([j])=>j!==i).sort((p,q)=>p[1]-q[1]).slice(0,2)
+      .forEach(([j]) => { const key = i<j?i+'-'+j:j+'-'+i; if(!edges.has(key)){ edges.add(key); E.push([a,nodes[j]]); } });
+  });
+  const R2 = rng(7); let deco = '';
+  for (let n=0; n<170; n++){ const x=80+R2()*840, y=150+R2()*740; if(inside(x,y,8)) deco += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.8+R2()*1.6).toFixed(1)}" fill="#fff" fill-opacity="${(0.15+R2()*0.35).toFixed(2)}"/>`; }
+  const star = (cx,cy,r) => Array.from({length:10},(_,i)=>{ const a=Math.PI/5*i-Math.PI/2, rr=i%2?r*0.45:r; return (cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1); }).join(' ');
+  const grads = Object.entries(KINDS).map(([k,v]) => `<radialGradient id="h-${k}"><stop offset="0" stop-color="${v.col}" stop-opacity=".9"/><stop offset="1" stop-color="${v.col}" stop-opacity="0"/></radialGradient>`).join('');
+  const N = nodes.map((n,i) => {
+    const v = KINDS[n.k], d = Math.round((880-n.y)*3 + 200), t = (R2()*3).toFixed(2);
+    const core = (n.k==='wunsch'||n.k==='sponsor') ? `<polygon class="core" points="${star(n.x,n.y,v.r*1.25)}" fill="${v.col}"/>` : `<circle class="core" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${v.r}" fill="${v.col}"/>`;
+    return `<g class="node k-${n.k}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(v.label+': '+n.t)}" style="--d:${d}ms;--t:-${t}s">
+      <circle class="halo" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${v.r*3.2}" fill="url(#h-${n.k})"/>${core}
+      <circle class="ring" cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${v.r+7}"/></g>`;
+  }).join('');
+  svg.innerHTML = `<defs>${grads}<radialGradient id="g-star"><stop offset="0" stop-color="#ffd27a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g-snow" cx=".5" cy=".5"><stop offset="0" stop-color="#e9ecff" stop-opacity=".22"/><stop offset="1" stop-color="#e9ecff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g-trunk" x1="0" x2="1"><stop offset="0" stop-color="#3a2a33"/><stop offset=".5" stop-color="#5b3b3f"/><stop offset="1" stop-color="#2e2230"/></linearGradient></defs>
+    <ellipse cx="500" cy="930" rx="470" ry="60" fill="url(#g-snow)"/>
+    <g class="gifts" data-i="gift" tabindex="0" role="button" aria-label="Geschenke: Mach dem tfz ein Geschenk">
+      ${[[372,906,62,52,'#af1333','#ffd27a'],[440,922,44,38,'#3b4290','#ffb8c8'],[548,912,56,48,'#ffd27a','#af1333'],[612,926,40,34,'#af1333','#fff4e0']].map(([x,y,w,h,c,r])=>`<g class="gift"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c}"/><rect x="${x-3}" y="${y-8}" width="${w+6}" height="12" rx="3" fill="${c}" stroke="rgba(0,0,0,.15)"/><rect x="${x+w/2-4}" y="${y-8}" width="8" height="${h+8}" fill="${r}"/><path d="M${x+w/2} ${y-8} q-14 -16 -20 -4 q4 8 20 4 q14 -16 20 -4 q-4 8 -20 4z" fill="none" stroke="${r}" stroke-width="3"/></g>`).join('')}
+    </g>
+    <g class="deco">${deco}</g>
+    <g class="edges">${E.map(([a,b])=>`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"/>`).join('')}</g>
+    ${N}
+    <g class="node" data-i="star" tabindex="0" role="button" aria-label="Stern: die tfz-Community" style="--d:3200ms;--t:0s">
+      <circle class="halo" cx="500" cy="96" r="90" fill="url(#g-star)"/>
+      <polygon class="core" points="${star(500,96,40)}" fill="#ffd27a" stroke="#fff4e0" stroke-width="2"/>
+      <circle class="ring" cx="500" cy="96" r="50"/></g>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add('lit')));
+  applyFilter();
+}
+
+const STAR = {k:'wunsch', t:'1\'308 tfz\'ler', d:'Die tfz-Community 2026', txt:'30 tfz-Events, über 30 Partner-Events im tfz-Kalender, 1\'208 Teilnahmen, 147 Mitgliedunternehmen und 15 neue Mitglieder. Der Stern gehört allen, die 2026 dabei waren. Danke!'};
+
+function show(n, idx){
+  const v = KINDS[n.k];
+  card.innerHTML = `<button class="x" aria-label="Schliessen">×</button>${n.img?`<img src="img/${n.img}.jpg" alt="">`:''}
+    <div class="in">
+    <h3>${n.k==='wunsch'&&n!==STAR?'«'+esc(n.t)+'»':esc(n.t)}</h3>${n.d?`<p class="meta">${esc(n.d)}</p>`:''}${n.txt?`<p>${esc(n.txt)}</p>`:''}</div>`;
+  card.classList.add('open');
+  svg.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));
+  svg.querySelector(`[data-i="${idx}"]`)?.classList.add('sel');
+  card.querySelector('.x').onclick = () => { card.classList.remove('open'); pinned = false; };
+}
+function showGift(){
+  card.innerHTML = `<button class="x" aria-label="Schliessen">×</button><div class="in">
+    <h3>Mach dem tfz ein Geschenk</h3><p>Kennst Du jemanden, der das tfz gerne als Sponsor unterstützen und seine Expertise im Netzwerk unter Beweis stellen möchte? Vernetze uns gerne.</p>
+    <p><a class="btn" href="mailto:info@technologieforumzug.ch?subject=Sponsoring%20tfz">Kontakt aufnehmen</a></p><p class="hint">info@technologieforumzug.ch<br><span style="white-space:nowrap">+41 41 710 99 39</span></p></div>`;
+  card.classList.add('open'); svg.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));
+  card.querySelector('.x').onclick = () => { card.classList.remove('open'); pinned = false; };
+}
+function intro(){
+  card.innerHTML = `<img src="img/zit-saal.jpg" alt="Voller Saal am Zuger Innovationstag 2026"><div class="in">
+    <h3>${nodes.length} Lichter, ein Netzwerk</h3><p>Die Linien verbinden, was 2026 zusammengekommen ist. Tippe auf ein Licht, um mehr zu erfahren, oder filtere oben nach Art.</p>
+    <p class="hint">Goldene Sterne sind Wünsche aus dem Netzwerk für 2027. Und unter dem Baum liegen Geschenke.</p></div>`;
+}
+const pick = el => { const g = el.closest('[data-i]'); if(!g) return; const i = g.dataset.i; if(i==='gift') showGift(); else if(i==='star') show(STAR,'star'); else show(nodes[+i], i); };
+let pinned = false;
+svg.addEventListener('click', e => { if(e.target.closest('[data-i]')){ pinned = true; pick(e.target); } });
+svg.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pinned = true; pick(e.target); } });
+if (matchMedia('(hover:hover)').matches) svg.addEventListener('mouseover', e => { if(!pinned && e.target.closest('[data-i]')) pick(e.target); });
+
+/* Legende als Filter */
+const legend = document.getElementById('legend');
+legend.innerHTML = Object.entries(KINDS).map(([k,v]) => `<button class="chip" data-k="${k}" aria-pressed="false"><i style="background:${v.col};color:${v.col}"></i>${esc(v.label)}</button>`).join('');
+legend.addEventListener('click', e => { const b = e.target.closest('.chip'); if(!b) return; filter = filter===b.dataset.k ? '' : b.dataset.k; applyFilter(); });
+function applyFilter(){
+  legend.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k===filter)));
+  svg.classList.toggle('dim', !!filter);
+  svg.querySelectorAll('.node[data-i]').forEach(g => { const n = nodes[+g.dataset.i]; g.classList.toggle('on', !!n && n.k===filter); });
+}
+
+/* Wünsche laden */
+function renderWishes(list){
+  document.getElementById('wishpreview').innerHTML = PREVIEW ? '<span class="preview">Vorschau: Beispielwünsche, die vor dem Start durch echte Wünsche ersetzt werden</span>' : '';
+  document.getElementById('wishes').innerHTML = list.map(w => `<div class="wish"><q>${esc(w.text)}</q><span>${esc([w.name,w.firma].filter(Boolean).join(', ') || 'Ein Wunsch aus dem Netzwerk')}</span></div>`).join('');
+}
+fetch('wishes.json', {cache:'no-store'}).then(r => r.ok ? r.json() : []).catch(() => []).then(list => {
+  list = Array.isArray(list) ? list.filter(w => w && w.text) : [];
+  draw(list); intro(); renderWishes(list);
+});
+
+/* Schnee */
+const cv = document.getElementById('snow');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const ctx = cv.getContext('2d'); let W, H, F = [];
+  const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+  size(); addEventListener('resize', size);
+  for (let i=0;i<80;i++) F.push({x:Math.random(), y:Math.random(), r:0.6+Math.random()*1.8, s:0.15+Math.random()*0.45, w:Math.random()*6});
+  const tick = () => { ctx.clearRect(0,0,W,H); ctx.fillStyle = 'rgba(255,255,255,.55)';
+    for (const f of F){ f.y += f.s/H*2; f.w += 0.01; if(f.y>1){ f.y=0; f.x=Math.random(); }
+      ctx.beginPath(); ctx.arc(f.x*W + Math.sin(f.w)*12, f.y*H, f.r, 0, 7); ctx.fill(); }
+    requestAnimationFrame(tick); };
+  tick();
+}
+}
+</script>
+</body>
+</html>
