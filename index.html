@@ -138,11 +138,11 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:
     <div class="wishhead">
       <div>
         <h2 id="h-wunsch">Was wünschst Du dem Netzwerk für 2027?</h2>
-        <p class="lead">Häng Deinen Wunsch an unseren Baum. Er erscheint als goldener Stern zwischen den Lichtern, damit das ganze Netzwerk ihn sieht.</p>
+        <p class="lead">Häng Deinen Wunsch als goldenen Stern an unseren Baum.</p>
       </div>
       <div>
         <a class="btn" id="formbtn" href="#wunsch">Wunsch an den Baum hängen</a>
-        <p class="note" id="formnote">Wir schauen jeden Wunsch an und hängen ihn innert eines Arbeitstags auf. Mit Deinem Einverständnis erscheint er mit Initialen oder Namen und, wenn Du möchtest, mit Deinem Unternehmen. Wünsche sammeln wir bis am 23. Dezember.</p>
+        <p class="note" id="formnote">Bis 23. Dezember. Dein Wunsch erscheint innert eines Arbeitstags.</p>
       </div>
     </div>
     <div id="wishpreview"></div>
@@ -167,12 +167,12 @@ const PREVIEW = false; // Hinweis auf Beispielwünsche, vor dem Start auf false
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const KINDS = {
-  gross:    {label:'Grosse Momente', col:'#ff5a76', r:15},
-  insights: {label:'Cluster Insights', col:'#fff4e0', r:8},
-  breakfast:{label:'Network Breakfast', col:'#ffcf9e', r:8},
+  gross:    {label:'Public Events', col:'#ff5a76', r:15},
+  insights: {label:'tfz Cluster Insights', col:'#fff4e0', r:8},
+  breakfast:{label:'tfz Network Breakfast', col:'#ffcf9e', r:8},
   mitglied: {label:'Neue Mitglieder und Partner', col:'#ffb8c8', r:8},
-  mensch:   {label:'Menschen', col:'#a8c6ff', r:9},
-  sponsor:  {label:'Sponsoren', col:'#e9edff', r:11},
+  mensch:   {label:"tfz'ler", col:'#a8c6ff', r:9},
+  sponsor:  {label:'Sponsoren & Unterstützer', col:'#e9edff', r:11},
   wunsch:   {label:'Wünsche für 2027', col:'#ffd27a', r:9}
 };
 const MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
