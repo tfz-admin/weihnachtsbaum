@@ -192,7 +192,7 @@ function draw(wishes){
   applyFilter();
 }
 
-const STAR = {k:'wunsch', t:'1\'308 tfz\'ler', d:'Die tfz-Community 2026', txt:'30 tfz-Events, über 30 Partner-Events im tfz-Kalender, 1\'208 Teilnahmen, 147 Mitgliedunternehmen und 15 neue Mitglieder. Der Stern gehört allen, die 2026 dabei waren. Danke!'};
+const STAR = {k:'wunsch', t:'Die tfz-Community 2026', d:'', txt:'Dutzende tfz-Events und Partner-Events im tfz-Kalender, über tausend Teilnahmen, mehr als 140 Mitgliedunternehmen, viele neue Expertinnen und Experten sowie viele neue Mitglieder und Partner. Der Stern gehört allen, die 2026 dabei waren. Danke!'};
 
 function show(n, idx){
   const v = KINDS[n.k];
