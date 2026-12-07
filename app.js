@@ -59,7 +59,11 @@ const MEM = [
   ['Wealthior Group','Pre-Selected','','m-wealthior.png'],
   ['Coorpix','Start-Up','','m-coorpix.png'],
   ['Zug Alliance','Netzwerkpartner','dec26-tfznews-zugalliancevzdi?id=53143','m-zugalliance.png'],
-  ['VzDI, Verein zur Dekarbonisierung der Industrie','Netzwerkpartner','dec26-tfznews-zugalliancevzdi?id=53143','m-vzdi.png']
+  ['VzDI, Verein zur Dekarbonisierung der Industrie','Netzwerkpartner','dec26-tfznews-zugalliancevzdi?id=53143','m-vzdi.png'],
+  ['Handelskammer Schweiz-Österreich-Liechtenstein','Netzwerkpartner'],
+  ['Handelskammer Finnland-Schweiz','Netzwerkpartner'],
+  ['Hightech Zentrum Aargau','Netzwerkpartner'],
+  ['Smart-Up HSLU','Netzwerkpartner']
 ];
 // [Name, Firma, Zugang/Abgang, Funktion, Text, Link, Foto]
 const PEOPLE = [
@@ -71,7 +75,9 @@ const PEOPLE = [
   ['Christian Keller','SHL Medical','neu','Clustermanager Medical','Herzlich willkommen im Clustermanagement! Danke, dass Du das Medical Cluster mitgestaltest.',A+'nov26-tfznews-neuerclustermanagermedical?id=52971','p-christian'],
   ['Anita Schnyder','Vertex Pharmaceuticals','danke','Clustermanagerin Pharma','Vielen Dank für Deinen sehr geschätzten Einsatz im Clustermanagement des Pharma Clusters. Du hast das tfz mit Deinem Engagement bereichert. Alles Gute!',A+'co_managerin_pharma?id=48495','p-anita-v2'],
   ['Sarah Käch','Bristol Myers Squibb','danke','Clustermanagerin Pharma','Vielen Dank für Deinen sehr geschätzten Einsatz im Clustermanagement des Pharma Clusters. Du hast das tfz mit Deinem Engagement bereichert. Alles Gute!',A+'tfznews-neuecoclustermanagerinpharma?id=51980','p-sarah'],
-  ['Hilmar Ehlert','','danke','Clustermanager Medical','Vielen Dank für Deinen sehr geschätzten Einsatz im Clustermanagement des Medical Clusters. Du hast das tfz mit Deinem Engagement bereichert. Alles Gute!','https://www.linkedin.com/feed/update/urn:li:activity:7532103485404749840','p-hilmar']
+  ['Hilmar Ehlert','','danke','Clustermanager Medical','Vielen Dank für Deinen sehr geschätzten Einsatz im Clustermanagement des Medical Clusters. Du hast das tfz mit Deinem Engagement bereichert. Alles Gute!','https://www.linkedin.com/feed/update/urn:li:activity:7532103485404749840','p-hilmar'],
+  ['Rico Jäggi','Siemens Smart Infrastructure','danke','Vorstandsmitglied','Vielen Dank für Deinen sehr geschätzten Einsatz im Vorstand des tfz. Du hast das tfz mit Deinem Engagement bereichert. Alles Gute!'],
+  ['Peter Kammüller','Bossard','danke','Vorstandsmitglied','Vielen Dank für Deinen sehr geschätzten Einsatz im Vorstand des tfz. Du hast das tfz mit Deinem Engagement bereichert. Alles Gute!']
 ];
 const SPONSORS = [
   {"t": "Zuger Kantonalbank", "img": "s-zugerkb.png", "d": "tfz Enabler", "txt": "Als tfz Enabler macht die Zuger Kantonalbank vieles erst möglich. Danke für Euer Vertrauen und die starke Partnerschaft.", "link": "https://www.zugerkb.ch/"},
@@ -90,7 +96,7 @@ const SPONSORS = [
   {"t": "Interpharma", "img": "s-interpharma.png", "d": "Eventpartner", "txt": "Danke für die Zusammenarbeit als Eventpartner und den gemeinsamen Einsatz für den Life-Science-Standort Schweiz.", "link": "https://www.interpharma.ch/"},
   {"t": "Altorfer Engineering", "img": "s-altorfer.png", "d": "Eventsponsor", "txt": "Neu im tfz und gleich als Eventsponsor dabei: Danke für Euer Engagement!", "link": "https://aengineering.ch/"},
   {"t": "Gemeinde Risch", "img": "s-risch.png", "d": "Eventsponsor", "txt": "Danke für Euer Engagement als Eventsponsor und dafür, dass Ihr Begegnungen im Netzwerk möglich macht.", "link": "https://onlineschalter.rischrotkreuz.ch/willkommen"},
-  {"t": "Digital & AI Community", "img": "s-digitalai.png", "d": "Eventsponsor", "txt": "Danke für Eure Unterstützung als Eventsponsor. Ohne Euch wären unsere Events nicht in dieser Form möglich.", "link": "https://www.ai-community.ch/"}
+  {"t": "Digital & AI Community", "img": "s-digitalai.png", "d": "Eventsponsor und neuer Netzwerkpartner", "txt": "Danke für Eure Unterstützung als Eventsponsor. Ohne Euch wären unsere Events nicht in dieser Form möglich.", "link": "https://www.ai-community.ch/"}
 ];
 
 const BASE = [
