@@ -214,7 +214,7 @@ function showGift(){
   card.querySelector('.x').onclick = () => { card.classList.remove('open'); pinned = false; };
 }
 function intro(){
-  card.innerHTML = `<img src="img/zit-saal.jpg" alt="Voller Saal am Zuger Innovationstag 2026"><div class="in">
+  card.innerHTML = `<img src="img/sui-robotik.jpg" alt="Roboter und Gäste an den tfz Start-Up Insights 2026"><div class="in">
     <h3>${nodes.length} Lichter, ein Netzwerk</h3><p>Die Linien verbinden, was 2026 zusammengekommen ist. Tippe auf ein Licht, um mehr zu erfahren, oder filtere oben nach Art.</p>
     <p class="hint">Goldene Sterne sind Wünsche aus dem Netzwerk für 2027.</p></div>`;
 }
