@@ -99,11 +99,15 @@ h3{font-size:20px;margin:0 0 6px;font-weight:600;line-height:1.25}
 .wish q{quotes:"«" "»";font-size:18px;line-height:1.4;display:block;padding-right:18px}
 .wish span{display:block;color:var(--red);font-weight:700;font-size:14px;margin-top:10px}
 .preview{display:inline-block;font-size:14px;color:var(--gold);border:1px dashed rgba(255,210,122,.5);border-radius:8px;padding:6px 10px;margin-bottom:16px}
-.closing{text-align:center;background:var(--red);color:#fff;margin-top:clamp(24px,4vw,48px);padding-block:clamp(72px,9vw,120px) clamp(56px,7vw,96px);clip-path:polygon(0 clamp(28px,4vw,64px),100% 0,100% 100%,0 100%)}
+.closing{text-align:center;background:var(--red);color:#fff;margin-top:clamp(24px,4vw,48px);padding-block:clamp(72px,9vw,120px) clamp(110px,10vw,150px);clip-path:polygon(0 clamp(28px,4vw,64px),100% 0,100% 100%,0 100%)}
 .closing h2{font-size:clamp(32px,4.4vw,52px);max-width:none;margin:0 auto 20px;color:#fff}
 .closing p{color:#fff;max-width:1000px;margin:0 auto;font-size:clamp(18px,1.8vw,22px);line-height:1.5}
 .closing .sig{font-weight:700;margin-top:26px;font-size:clamp(20px,2vw,24px)}
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;max-width:1240px;margin:0 auto}
+.snow{position:relative;z-index:2;margin-top:0;padding-bottom:24px;background:#fbfcff;color:#2C3059}
+.snow svg.drift{position:absolute;left:0;right:0;top:-78px;width:100%;height:80px;display:block}
+.snow footer{position:relative;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;max-width:1240px;margin:0 auto;font-size:15px;color:#2C3059;padding-top:28px}
+.snow footer a{color:#af1333;font-weight:700}
+.snow .flakes{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#dfe5f5 1.5px,transparent 2px),radial-gradient(circle,#e8ecf7 1px,transparent 1.5px);background-size:46px 38px,29px 33px;background-position:0 0,13px 17px;opacity:.9}
 @media(max-width:1000px){.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){
  .stage{grid-template-columns:minmax(0,1fr)}
@@ -155,10 +159,14 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:
     <p class="sig">Dein tfz-Team</p>
   </section>
 </main>
-<footer class="band">
+<div class="snow">
+  <svg class="drift" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52 C90 18 170 30 250 44 C340 60 400 14 520 26 C620 36 660 62 760 50 C860 38 900 8 1020 20 C1120 30 1170 58 1270 46 C1350 36 1400 24 1440 30 L1440 80 L0 80Z" fill="#fbfcff"/><path d="M0 64 C120 44 220 58 330 60 C450 62 520 40 640 48 C760 56 830 70 960 60 C1080 50 1180 40 1300 52 C1380 60 1420 56 1440 54 L1440 80 L0 80Z" fill="#eef2fb" opacity=".7"/></svg>
+  <div class="flakes"></div>
+  <footer class="band">
   <span>Technologie Forum Zug · Hinterbergstrasse 24 · 6312 Steinhausen</span>
   <a href="https://www.technologieforumzug.ch">technologieforumzug.ch</a>
 </footer>
+</div>
 
 <script>
 {
