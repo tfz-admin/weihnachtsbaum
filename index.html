@@ -95,6 +95,7 @@ h3{font-size:20px;margin:0 0 6px;font-weight:600;line-height:1.25}
 .wishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .wish{background:#fff;color:#2C3059;padding:20px 22px 18px;position:relative;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
 .wish::before{content:"";position:absolute;top:18px;right:18px;width:12px;height:12px;background:var(--red);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);}
+.pre{margin:0 0 6px!important;font-size:14px;font-style:italic;color:#5b5f80}
 .wish q{quotes:"«" "»";font-size:18px;line-height:1.4;display:block;padding-right:18px}
 .wish span{display:block;color:var(--red);font-weight:700;font-size:14px;margin-top:10px}
 .preview{display:inline-block;font-size:14px;color:var(--gold);border:1px dashed rgba(255,210,122,.5);border-radius:8px;padding:6px 10px;margin-bottom:16px}
@@ -194,7 +195,6 @@ const EVENTS = [
   ['tfz Product & System Cluster Insights','Humanoide in der Produktion: Revolution oder Hype?','2026-03-05'],
   ['tfz Product & System Cluster Insights','Effizient und nachhaltig entwickeln: von der Idee bis zum Material','2026-06-16','tfzpsclusterinsightsq226?id=49875'],
   ['tfz Product & System Cluster Insights','Digitaler und automatisierter Materialfluss in der Produktion: Wie weit ist die Praxis wirklich?','2026-09-22','','e-materialfluss'],
-  ['tfz Product & System Cluster Insights','Papierfrei, Schritt für Schritt: Digitalisierung eines Produktionsstandorts','2026-11-03'],
   ['tfz Network Breakfast','Eigenverantwortung leben: zwischen Führung, Freiheit und digitalen «Kollegen»','2026-03-06'],
   ['tfz Network Breakfast','Bildung und Innovation: Erfolgsfaktoren für unseren Wirtschaftsraum','2026-04-10','','e-bildung'],
   ['tfz Network Breakfast','Quantum-Safe Cryptography: What You Need to Know and Do Today','2026-05-08'],
@@ -363,7 +363,7 @@ function show(n, idx){
   const lnk = /^https:\/\//.test(n.link||'') ? `<p><a class="btn" href="${esc(n.link)}" target="_blank" rel="noopener">${n.k==='sponsor'?'Zur Website':n.link.includes('linkedin')?'Zum Beitrag':'Zum Artikel'}</a></p>` : '';
   card.innerHTML = `<button class="x" aria-label="Schliessen">×</button>${src?`<img src="${esc(src)}" alt=""${n.logo?' class="logo-img"':''}>`:''}
     <div class="in">
-    <h3>${n.k==='wunsch'&&n!==STAR?'«'+esc(n.t)+'»':esc(n.t)}</h3>${n.d?`<p class="meta">${esc(n.d)}</p>`:''}${n.txt?`<p>${esc(n.txt)}</p>`:''}${lnk}</div>`;
+    ${n.k==='wunsch'&&n!==STAR?'<p class="pre">Ich wünsche dem tfz-Netzwerk …</p>':''}<h3>${n.k==='wunsch'&&n!==STAR?'«'+esc(n.t)+'»':esc(n.t)}</h3>${n.d?`<p class="meta">${esc(n.d)}</p>`:''}${n.txt?`<p>${esc(n.txt)}</p>`:''}${lnk}</div>`;
   card.classList.add('open');
   svg.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));
   svg.querySelector(`[data-i="${idx}"]`)?.classList.add('sel');
@@ -400,7 +400,7 @@ function applyFilter(){
 /* Wünsche laden */
 function renderWishes(list){
   document.getElementById('wishpreview').innerHTML = PREVIEW ? '<span class="preview">Vorschau: Beispielwünsche, die vor dem Start durch echte Wünsche ersetzt werden</span>' : '';
-  document.getElementById('wishes').innerHTML = list.map(w => `<div class="wish"><q>${esc(w.text)}</q><span>${esc([w.name,w.firma].filter(Boolean).join(', ') || 'Ein Wunsch aus dem Netzwerk')}</span></div>`).join('');
+  document.getElementById('wishes').innerHTML = list.map(w => `<div class="wish"><p class="pre">Ich wünsche dem tfz-Netzwerk …</p><q>${esc(w.text)}</q><span>${esc([w.name,w.firma].filter(Boolean).join(', ') || 'Ein Wunsch aus dem Netzwerk')}</span></div>`).join('');
 }
 fetch('wishes.json', {cache:'no-store'}).then(r => r.ok ? r.json() : []).catch(() => []).then(list => {
   list = Array.isArray(list) ? list.filter(w => w && w.text) : [];
