@@ -60,6 +60,7 @@ h3{font-size:20px;margin:0 0 6px;font-weight:600;line-height:1.25}
 .card .meta{color:var(--red)!important;font-weight:700}
 .card .hint{color:#5b5f80}
 .card img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.card img.logo-img{object-fit:contain;padding:28px 36px;background:#fff;border-bottom:1px solid #d6d7d7}
 .card .in{padding:20px 22px 22px}
 .kind{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .kind i{width:9px;height:9px;border-radius:50%}
@@ -165,39 +166,87 @@ const PREVIEW = false; // Hinweis auf Beispielwünsche, vor dem Start auf false
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const KINDS = {
-  gross:   {label:'Grosse Momente', col:'#ff5a76', r:15},
-  fach:    {label:'Fachevents', col:'#fff4e0', r:8},
-  mitglied:{label:'Neue Mitglieder', col:'#ffb8c8', r:8},
-  mensch:  {label:'Menschen', col:'#a8c6ff', r:9},
-  sponsor: {label:'Sponsoren', col:'#e9edff', r:11},
-  wunsch:  {label:'Wünsche für 2027', col:'#ffd27a', r:9}
+  gross:    {label:'Grosse Momente', col:'#ff5a76', r:15},
+  insights: {label:'Cluster Insights', col:'#fff4e0', r:8},
+  breakfast:{label:'Network Breakfast', col:'#ffcf9e', r:8},
+  mitglied: {label:'Neue Mitglieder und Partner', col:'#ffb8c8', r:8},
+  mensch:   {label:'Menschen', col:'#a8c6ff', r:9},
+  sponsor:  {label:'Sponsoren', col:'#e9edff', r:11},
+  wunsch:   {label:'Wünsche für 2027', col:'#ffd27a', r:9}
 };
+const MONATE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const dat = iso => { const [y,m,d] = iso.split('-').map(Number); return `${d}. ${MONATE[m-1]} ${y}`; };
+const A = 'https://tfz.ch/de/artikel/';
 
-const NB = ['Quantum-Safe Cryptography','Inspiration als Produktivitätsfaktor','Bildung und Innovation','ETH Learning Factory','Datensouveränität','KI Buzzwords vs. Substanz','Wert des Menschen in KI-Zeiten','Marktausblick 2027'];
-const CI = ['Humanoide in der Produktion','Wertorientiertes Pricing in Medtech','Smart Manufacturing in der Pharma','Cyber Security & KI','Physical AI','Wachstum & Daten','Regional HQ Zug','Zukunft der Medizinrobotik'];
-const MEM = [['Coditive AG','Aktivmitglied'],['Ongoing GmbH','Aktivmitglied'],['Sanofi','Aktivmitglied'],['Stemline','Aktivmitglied'],['Altorfer Engineering','Associate'],['Sharp DX','Associate'],['botts.ai','Pre-Selected'],['brandt.codes','Pre-Selected'],['Fashion Genius','Pre-Selected'],['Saphirion','Pre-Selected'],['SymBioVault','Pre-Selected'],['Voicy','Pre-Selected'],['Wealthior Group','Pre-Selected'],['Coorpix','Start-Up'],['HSLU Technik & Architektur','']];
+// [Format, Thema, Datum, Artikel, Foto]
+const EVENTS = [
+  ['tfz ICT Cluster Insights','Deep Tech aus Zug: Wie KI endlich produktionsreife Software baut','2026-03-24'],
+  ['tfz ICT Cluster Insights','KI und Cybersicherheit: Können wir mit den Angreifern Schritt halten?','2026-06-30','tfzictclusterinsightsq226?id=50149'],
+  ['tfz ICT Cluster Insights','KI kann. Unternehmen nicht. Wie Menschen und KI-Agenten in Zukunft zusammenarbeiten werden','2026-10-01'],
+  ['tfz ICT Cluster Insights','Physical AI: Von Daten zu Pfoten','2026-11-25'],
+  ['tfz Medical Cluster Insights','«Kalt vernebelt, warm geprüft: H₂O₂ in der Aufbereitung»','2026-03-19'],
+  ['tfz Medical Cluster Insights','Vom Datenschatz zum Zielpreis: Wertorientiertes Pricing in der Medtech-Supply-Chain','2026-06-23','tfzmedicalclusterinsightsq226?id=50044'],
+  ['tfz Medical Cluster Insights','Die Zukunft der Medizinrobotik: vom OP-Saal bis in den Mikrokosmos','2026-09-24','tfzmedicalclusterinsightsq326?id=51757'],
+  ['tfz Medical Cluster Insights','Wachsen statt abwarten: Warum KI nur so gut ist wie Deine Daten','2026-11-24','nov26-tfznews-medicalclusterinsights?id=52969'],
+  ['tfz Pharma Cluster Insights','Zusammenarbeit der Kantone mit Blick auf die künftige Gesundheitsversorgung','2026-03-12'],
+  ['tfz Pharma Cluster Insights','Die neue Realität der Pharma-Produktion: Mit Agilität und Smart Manufacturing in die Zukunft','2026-06-25','tfzpharmaclusterinsightsq226?id=50090'],
+  ['tfz Pharma Cluster Insights','Regional-HQ Zug: Wofür braucht es uns in fünf Jahren noch?','2026-11-18','nov26-tfznews-tfzpharmaclusterinsights?id=52757'],
+  ['tfz Product & System Cluster Insights','Humanoide in der Produktion: Revolution oder Hype?','2026-03-05'],
+  ['tfz Product & System Cluster Insights','Effizient und nachhaltig entwickeln: von der Idee bis zum Material','2026-06-16','tfzpsclusterinsightsq226?id=49875'],
+  ['tfz Product & System Cluster Insights','Digitaler und automatisierter Materialfluss in der Produktion: Wie weit ist die Praxis wirklich?','2026-09-22'],
+  ['tfz Product & System Cluster Insights','Papierfrei, Schritt für Schritt: Digitalisierung eines Produktionsstandorts','2026-11-03'],
+  ['tfz Network Breakfast','Eigenverantwortung leben: zwischen Führung, Freiheit und digitalen «Kollegen»','2026-03-06'],
+  ['tfz Network Breakfast','Bildung und Innovation: Erfolgsfaktoren für unseren Wirtschaftsraum','2026-04-10'],
+  ['tfz Network Breakfast','Quantum-Safe Cryptography: What You Need to Know and Do Today','2026-05-08'],
+  ['tfz Network Breakfast','Inspiration als Produktivitätsfaktor: Wie Du ein inspirierendes Arbeitsumfeld schaffst','2026-06-12','tfznetworkbreakfastjun26?id=49745'],
+  ['tfz Network Breakfast','Deine Daten arbeiten gerade. Aber vielleicht nicht nur für Dich.','2026-09-04','tfznetworkbreakfast_sep26?id=51550'],
+  ['tfz Network Breakfast','Klingt gut. Hält es auch, was es verspricht? Zwischen Buzzwords und echter Substanz.','2026-10-02'],
+  ['tfz Network Breakfast','Was bin ich noch wert, wenn die Maschine das kann?','2026-11-06','nov26-tfznews-tfznetworkbreakfast?id=52386','nb-referat'],
+  ['tfz Network Breakfast','Marktausblick 2027 mit der Zuger Kantonalbank','2026-12-04']
+];
+// [Name, Kategorie, Artikel, Logo]
+const MEM = [
+  ['Coditive AG','Aktives Mitglied','tfzmitglied_coditive_jun26?id=49988'],
+  ['Ongoing GmbH','Aktives Mitglied'],
+  ['Sanofi','Aktives Mitglied','oct26-tfznews-welcomesanofi?id=52222'],
+  ['Stemline','Aktives Mitglied'],
+  ['HSLU Technik & Architektur','Hochschulmitglied'],
+  ['Altorfer Engineering','Associate','nov26-tfznews-welcomealtorferengineering?id=52354'],
+  ['Sharp DX','Associate','newmember_sharp_sep26?id=51541'],
+  ['Saphirion AG','Pre-Selected','newmember_saphirion_oct26?id=51885'],
+  ['Brandt.Codes','Pre-Selected','oct26-tfznews-welcomebrandtcodes?id=52099'],
+  ['botts.ai','Pre-Selected','dec26-tfznews-welcomebotts.ai?id=53071'],
+  ['Fashion Genius','Pre-Selected','nov26_tfznews_welcomefashiongenius?id=52355'],
+  ['SymBio Vault','Pre-Selected','newmember_symbiovault_jul26?id=50727'],
+  ['Voicy','Pre-Selected'],
+  ['Wealthior Group','Pre-Selected'],
+  ['Coorpix','Start-Up'],
+  ['Zug Alliance','Netzwerkpartner','dec26-tfznews-zugalliancevzdi?id=53143'],
+  ['VzDI, Verein zur Dekarbonisierung der Industrie','Netzwerkpartner','dec26-tfznews-zugalliancevzdi?id=53143']
+];
+// [Name, Firma, Zugang/Abgang, Funktion, Text, Link, Foto]
+const PEOPLE = [
+  ['Saskia Knoll','tfz Team','neu','Event- und Officemanagerin','Herzlich willkommen im tfz-Team!'],
+  ['Patrizia von Hettlingen','tfz Team','danke','Event- und Officemanagerin','Nach 9 Jahren beim tfz hat sie sich neuen Herausforderungen gestellt. Danke für alles!','','patrizia'],
+  ['Thomas Meier','InfoGuard','neu','Vorstandsmitglied','Herzlich willkommen im Vorstand!',A+'tfzneuevorstandsmitglieder26?id=49914','vorstand'],
+  ['Beat Vanza','Siemens Smart Infrastructure','neu','Vorstandsmitglied','Herzlich willkommen im Vorstand!',A+'tfzneuevorstandsmitglieder26?id=49914','vorstand'],
+  ['Cornelia Gnädinger','Sanofi','neu','Clustermanagerin Pharma','Herzlich willkommen im Clustermanagement!',A+'tfznews-neuecoclustermanagerinpharma?id=51980'],
+  ['Christian Keller','SHL Medical','neu','Clustermanager Medical','Herzlich willkommen im Clustermanagement!',A+'nov26-tfznews-neuerclustermanagermedical?id=52971'],
+  ['Anita Schnyder','Vertex Pharmaceuticals','danke','Clustermanagerin Pharma','Danke, dass Du 2026 das Pharma Cluster mitgeprägt hast!',A+'co_managerin_pharma?id=48495'],
+  ['Sarah Käch','Bristol Myers Squibb','danke','Clustermanagerin Pharma','Danke für Dein Engagement im Clustermanagement!',A+'tfznews-neuecoclustermanagerinpharma?id=51980'],
+  ['Hilmar Ehlert','','danke','Clustermanager Medical','Danke für Dein Engagement im Clustermanagement!','https://www.linkedin.com/feed/update/urn:li:activity:7532103485404749840']
+];
+const SPONSORS = []; // {t:'Name', txt:'Dankeschön', img:'logo.png', link:''}
 
-const SPONSORS = []; // [{t:'Name', txt:'Dankeschön', img:'logo-datei'}]
 const BASE = [
-  {k:'gross', t:'tfz Start-Up Insights 2026', d:'28. Januar 2026 · Fokus Robotik', txt:'Internationale Start-ups trafen auf etablierte Expertinnen und Experten und Gäste aus der Region, um den Technologietransfer aktiv voranzutreiben.', img:'sui-robotik'},
-  {k:'gross', t:'Zuger JungUnternehmerpreis 2026', d:'31. März 2026 · Gemeindesaal Steinhausen', txt:'Über 300 Gäste machten den Abend zum Rekord und feierten acht mutige Start-ups. Gewonnen hat 3D Nexum.', img:'jup-sieger'},
-  {k:'gross', t:'tfz Innovation Inside Pharma', d:'3. September 2026', txt:'«Life-Science Standort Schweiz: Exzellenz sichern oder Erosion zulassen?» Ein ungeschönter Blick auf globale Bedrohungen und auf das grosse Potenzial heimischer Innovationen.', img:'iip'},
-  {k:'gross', t:'Zuger Innovationstag 2026', d:'15. September 2026 · ICC von Siemens · ausverkauft', txt:'KI, die Ernten steuert, Bauteile, die vor ihrem eigenen Ausfall warnen, und Sprachmodelle mit überraschender emotionaler Intelligenz. Die Frage des Tages: Wie viel von unserer Welt ist morgen noch überraschend?', img:'zit-vr'},
-  ...NB.map(t => ({k:'fach', t, d:'tfz Network Breakfast', txt:'Einer von 8 Network Breakfasts im Jahr 2026.', img: t==='Wert des Menschen in KI-Zeiten' ? 'nb-referat' : ''})),
-  ...CI.map(t => ({k:'fach', t, d:'tfz Cluster Insights', txt:'Ein Ausschnitt aus 15 Cluster Insights im Jahr 2026.'})),
-  {k:'fach', t:'3 Morgenimpulse Innovation', d:'2026', txt:'Kurze Impulse zum Start in den Tag.'},
-  {k:'fach', t:'Über 30 Partner-Events', d:'im tfz-Eventkalender', txt:'Veranstaltungen aus dem Netzwerk, die wir 2026 gerne weitergetragen haben.'},
-  ...MEM.map(([t,c]) => ({k:'mitglied', t, d:'Neues Mitglied 2026'+(c?' · '+c:''), txt:'Herzlich willkommen im tfz!'})),
-  {k:'mensch', t:'Saskia Knoll', d:'Neu im tfz-Team', txt:'Seit 2026 unsere Office- und Event Managerin. Herzlich willkommen!'},
-  {k:'mensch', t:'Patrizia', d:'Abschied nach 9 Jahren', txt:'Neun Jahre lang hat Patrizia als Event- und Officemanagerin das tfz mitgeprägt. Danke für alles!', img:'patrizia'},
-  {k:'mensch', t:'Thomas Meier, InfoGuard', d:'Neu im Vorstand', txt:'Herzlich willkommen im Vorstand!', img:'vorstand'},
-  {k:'mensch', t:'Beat Vanza, Siemens Smart Infrastructure', d:'Neu im Vorstand', txt:'Herzlich willkommen im Vorstand!'},
-  {k:'mensch', t:'Cornelia Gnädinger, Sanofi', d:'Neu im Clustermanagement', txt:'Neu im Co-Clustermanagement des Pharma Clusters.'},
-  {k:'mensch', t:'Christian Keller, SHL Medical', d:'Neu im Clustermanagement', txt:'Neu im Co-Clustermanagement des Medical Clusters.'},
-  {k:'mensch', t:'Anita Schnyder, Vertex', d:'Danke', txt:'Danke für Dein Engagement im Clustermanagement des Pharma Clusters.'},
-  {k:'mensch', t:'Sara Käch, BMS', d:'Danke', txt:'Danke für Dein Engagement im Clustermanagement des Pharma Clusters.'},
-  ...SPONSORS.map(p => ({k:'sponsor', d:'Sponsor 2026', ...p})),
-  {k:'mensch', t:'Hilmar Ehlert', d:'Danke', txt:'Danke für Dein Engagement im Clustermanagement des Medical Clusters.'}
+  {k:'gross', t:'tfz Start-Up Insights 2026', d:'28. Januar 2026 · Fokus Robotik', txt:'Internationale Start-ups trafen auf etablierte Expertinnen und Experten und Gäste aus der Region, um den Technologietransfer aktiv voranzutreiben.', img:'sui-robotik', link:A+'start-up2026?id=48279'},
+  {k:'gross', t:'Zuger JungUnternehmerpreis 2026', d:'31. März 2026 · Gemeindesaal Steinhausen', txt:'Über 300 Gäste machten den Abend zum Rekord und feierten acht mutige Start-ups. Gewonnen hat 3D Nexum.', img:'jup-sieger', link:A+'zugerjup2026?id=48673'},
+  {k:'gross', t:'tfz Innovation Inside Pharma', d:'3. September 2026', txt:'«Life-Science Standort Schweiz: Exzellenz sichern oder Erosion zulassen?» Ein ungeschönter Blick auf globale Bedrohungen und auf das grosse Potenzial heimischer Innovationen.', img:'iip', link:A+'tfzinnovationinsidepharma26?id=51544'},
+  {k:'gross', t:'Zuger Innovationstag 2026', d:'15. September 2026 · ICC von Siemens · ausverkauft', txt:'«Predictive World: the Impact». KI, die Ernten steuert, Bauteile, die vor ihrem eigenen Ausfall warnen, und Sprachmodelle mit überraschender emotionaler Intelligenz.', img:'zit-vr', link:A+'zugerinnovationstag2026?id=51688'},
+  ...EVENTS.map(([f,t,iso,l,img]) => ({k: f==='tfz Network Breakfast' ? 'breakfast' : 'insights', t, d:f+' · '+dat(iso), img, link: l ? A+l : ''})),
+  ...MEM.map(([t,c,l,img]) => ({k:'mitglied', t, d:(c==='Netzwerkpartner' ? 'Neuer Netzwerkpartner 2026' : 'Neues Mitglied 2026 · '+c), txt: c==='Netzwerkpartner' ? 'Schön, dass wir zusammenarbeiten!' : 'Herzlich willkommen im tfz!', img, logo:true, link: l ? A+l : ''})),
+  ...PEOPLE.map(([t,f,z,fn,txt,link,img]) => ({k:'mensch', t, d:(z==='neu'?'Neu: ':'Danke: ')+fn+(f?', '+f:''), txt, link, img})),
+  ...SPONSORS.map(p => ({k:'sponsor', d:'Sponsor 2026', logo:true, ...p}))
 ];
 
 const GAL = [
@@ -292,9 +341,11 @@ const STAR = {k:'wunsch', t:'1\'308 tfz\'ler', d:'Die tfz-Community 2026', txt:'
 
 function show(n, idx){
   const v = KINDS[n.k];
-  card.innerHTML = `<button class="x" aria-label="Schliessen">×</button>${n.img?`<img src="img/${n.img}.jpg" alt="">`:''}
+  const src = n.img ? 'img/'+(n.img.includes('.')?n.img:n.img+'.jpg') : '';
+  const lnk = /^https:\/\//.test(n.link||'') ? `<p><a class="btn" href="${esc(n.link)}" target="_blank" rel="noopener">${n.link.includes('linkedin')?'Zum Beitrag':'Zum Artikel'}</a></p>` : '';
+  card.innerHTML = `<button class="x" aria-label="Schliessen">×</button>${src?`<img src="${esc(src)}" alt=""${n.logo?' class="logo-img"':''}>`:''}
     <div class="in">
-    <h3>${n.k==='wunsch'&&n!==STAR?'«'+esc(n.t)+'»':esc(n.t)}</h3>${n.d?`<p class="meta">${esc(n.d)}</p>`:''}${n.txt?`<p>${esc(n.txt)}</p>`:''}</div>`;
+    <h3>${n.k==='wunsch'&&n!==STAR?'«'+esc(n.t)+'»':esc(n.t)}</h3>${n.d?`<p class="meta">${esc(n.d)}</p>`:''}${n.txt?`<p>${esc(n.txt)}</p>`:''}${lnk}</div>`;
   card.classList.add('open');
   svg.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));
   svg.querySelector(`[data-i="${idx}"]`)?.classList.add('sel');
