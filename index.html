@@ -385,7 +385,7 @@ function showGift(){
 function intro(){
   card.innerHTML = `<img src="img/zit-saal.jpg" alt="Voller Saal am Zuger Innovationstag 2026"><div class="in">
     <h3>${nodes.length} Lichter, ein Netzwerk</h3><p>Die Linien verbinden, was 2026 zusammengekommen ist. Tippe auf ein Licht, um mehr zu erfahren, oder filtere oben nach Art.</p>
-    <p class="hint">Goldene Sterne sind Wünsche aus dem Netzwerk für 2027. Und unter dem Baum liegen Geschenke.</p></div>`;
+    <p class="hint">Goldene Sterne sind Wünsche aus dem Netzwerk für 2027.</p></div>`;
 }
 const pick = el => { const g = el.closest('[data-i]'); if(!g) return; const i = g.dataset.i; if(i==='gift') showGift(); else if(i==='star') show(STAR,'star'); else show(nodes[+i], i); };
 let pinned = false;
