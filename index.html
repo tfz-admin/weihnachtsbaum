@@ -60,7 +60,7 @@ h3{font-size:20px;margin:0 0 6px;font-weight:600;line-height:1.25}
 .card .meta{color:var(--red)!important;font-weight:700}
 .card .hint{color:#5b5f80}
 .card img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:center top;display:block}
-.card img.logo-img{object-fit:contain;padding:28px 36px;background:#fff;border-bottom:1px solid #d6d7d7}
+.card img.logo-img{object-fit:contain;object-position:center;padding:28px 36px;background:#fff;border-bottom:1px solid #d6d7d7}
 .card .in{padding:20px 22px 22px}
 .kind{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .kind i{width:9px;height:9px;border-radius:50%}
@@ -206,23 +206,23 @@ const EVENTS = [
 ];
 // [Name, Kategorie, Artikel, Logo]
 const MEM = [
-  ['Coditive AG','Aktives Mitglied','tfzmitglied_coditive_jun26?id=49988'],
-  ['Ongoing GmbH','Aktives Mitglied'],
-  ['Sanofi','Aktives Mitglied','oct26-tfznews-welcomesanofi?id=52222'],
-  ['Stemline','Aktives Mitglied'],
-  ['HSLU Technik & Architektur','Hochschulmitglied'],
-  ['Altorfer Engineering','Associate','nov26-tfznews-welcomealtorferengineering?id=52354'],
-  ['Sharp DX','Associate','newmember_sharp_sep26?id=51541'],
-  ['Saphirion AG','Pre-Selected','newmember_saphirion_oct26?id=51885'],
-  ['Brandt.Codes','Pre-Selected','oct26-tfznews-welcomebrandtcodes?id=52099'],
-  ['botts.ai','Pre-Selected','dec26-tfznews-welcomebotts.ai?id=53071'],
-  ['Fashion Genius','Pre-Selected','nov26_tfznews_welcomefashiongenius?id=52355'],
-  ['SymBio Vault','Pre-Selected','newmember_symbiovault_jul26?id=50727'],
-  ['Voicy','Pre-Selected'],
-  ['Wealthior Group','Pre-Selected'],
-  ['Coorpix','Start-Up'],
-  ['Zug Alliance','Netzwerkpartner','dec26-tfznews-zugalliancevzdi?id=53143'],
-  ['VzDI, Verein zur Dekarbonisierung der Industrie','Netzwerkpartner','dec26-tfznews-zugalliancevzdi?id=53143']
+  ['Coditive AG','Aktives Mitglied','tfzmitglied_coditive_jun26?id=49988','m-coditive.png'],
+  ['Ongoing GmbH','Aktives Mitglied','','m-ongoing.svg'],
+  ['Sanofi','Aktives Mitglied','oct26-tfznews-welcomesanofi?id=52222','m-sanofi.png'],
+  ['Stemline','Aktives Mitglied','','m-stemline.png'],
+  ['HSLU Technik & Architektur','Hochschulmitglied','','m-hslu.png'],
+  ['Altorfer Engineering','Associate','nov26-tfznews-welcomealtorferengineering?id=52354','s-altorfer.png'],
+  ['Sharp DX','Associate','newmember_sharp_sep26?id=51541','m-sharp.png'],
+  ['Saphirion AG','Pre-Selected','newmember_saphirion_oct26?id=51885','m-saphirion.png'],
+  ['Brandt.Codes','Pre-Selected','oct26-tfznews-welcomebrandtcodes?id=52099','m-brandt.png'],
+  ['botts.ai','Pre-Selected','dec26-tfznews-welcomebotts.ai?id=53071','m-botts.png'],
+  ['Fashion Genius','Pre-Selected','nov26_tfznews_welcomefashiongenius?id=52355','m-fashiongenius.png'],
+  ['SymBio Vault','Pre-Selected','newmember_symbiovault_jul26?id=50727','m-symbiovault.png'],
+  ['Voicy','Pre-Selected','','m-voicy.png'],
+  ['Wealthior Group','Pre-Selected','','m-wealthior.png'],
+  ['Coorpix','Start-Up','','m-coorpix.png'],
+  ['Zug Alliance','Netzwerkpartner','dec26-tfznews-zugalliancevzdi?id=53143','m-zugalliance.png'],
+  ['VzDI, Verein zur Dekarbonisierung der Industrie','Netzwerkpartner','dec26-tfznews-zugalliancevzdi?id=53143','m-vzdi.png']
 ];
 // [Name, Firma, Zugang/Abgang, Funktion, Text, Link, Foto]
 const PEOPLE = [
@@ -242,7 +242,7 @@ const SPONSORS = [
   {"t": "CSEM", "img": "s-csem.png", "d": "tfz Technologiepartner", "txt": "Danke für Eure Expertise und die Begeisterung für Technologie, die Ihr als Technologiepartner ins Netzwerk tragt.", "link": "https://www.csem.ch/en/"},
   {"t": "Hegglin Group AG", "img": "s-hegglin.png", "d": "Ressourcensponsor", "txt": "Danke für Eure Unterstützung mit Ressourcen, die im Hintergrund vieles möglich macht.", "link": "https://hegglingroup.ch/de"},
   {"t": "ConSol", "img": "s-consol.png", "d": "Ressourcensponsor", "txt": "Danke für Eure Unterstützung, unter anderem für die Geschenke an unsere Referentinnen und Referenten.", "link": "https://consol.ch/"},
-  {"t": "Siemens Schweiz AG", "d": "Eventsponsor", "txt": "Danke für die Gastfreundschaft im ICC beim Zuger Innovationstag und Eure Unterstützung als Eventsponsor.", "link": "https://www.siemens.com/de-ch/"},
+  {"t": "Siemens Schweiz AG", "img": "s-siemens.png", "d": "Eventsponsor", "txt": "Danke für die Gastfreundschaft im ICC beim Zuger Innovationstag und Eure Unterstützung als Eventsponsor.", "link": "https://www.siemens.com/de-ch/"},
   {"t": "Gemeinde Steinhausen", "img": "s-steinhausen.png", "d": "Eventsponsor", "txt": "Danke für die Unterstützung des Zuger JungUnternehmerpreises, der 2026 im Gemeindesaal Steinhausen über 300 Gäste begeistert hat.", "link": "https://www.zg.ch/behoerden/gemeinden/steinhausen"},
   {"t": "Gemeinde Cham", "img": "s-cham.png", "d": "Eventsponsor", "txt": "Danke für Eure Unterstützung als Eventsponsor. Ohne Euch wären unsere Events nicht in dieser Form möglich.", "link": "https://www.cham.ch/"},
   {"t": "WWZ AG", "img": "s-wwz.png", "d": "Eventsponsor", "txt": "Danke, dass Ihr 2026 an unserer Seite wart und unsere Events mitgetragen habt.", "link": "https://www.wwz.ch/de/"},
