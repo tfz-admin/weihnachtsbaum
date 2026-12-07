@@ -232,15 +232,15 @@ const MEM = [
 ];
 // [Name, Firma, Zugang/Abgang, Funktion, Text, Link, Foto]
 const PEOPLE = [
-  ['Saskia Knoll','tfz Team','neu','Event- und Officemanagerin','Herzlich willkommen im tfz-Team!','','p-saskia'],
-  ['Patrizia von Hettlingen','tfz Team','danke','Event- und Officemanagerin','Nach 9 Jahren beim tfz hat sie sich neuen Herausforderungen gestellt. Danke für alles!','','patrizia'],
-  ['Thomas Meier','InfoGuard','neu','Vorstandsmitglied','Herzlich willkommen im Vorstand!',A+'tfzneuevorstandsmitglieder26?id=49914','p-thomas'],
-  ['Beat Vanza','Siemens Smart Infrastructure','neu','Vorstandsmitglied','Herzlich willkommen im Vorstand!',A+'tfzneuevorstandsmitglieder26?id=49914','p-beat'],
-  ['Cornelia Gnädinger','Sanofi','neu','Clustermanagerin Pharma','Herzlich willkommen im Clustermanagement!',A+'tfznews-neuecoclustermanagerinpharma?id=51980','p-cornelia'],
-  ['Christian Keller','SHL Medical','neu','Clustermanager Medical','Herzlich willkommen im Clustermanagement!',A+'nov26-tfznews-neuerclustermanagermedical?id=52971','p-christian'],
-  ['Anita Schnyder','Vertex Pharmaceuticals','danke','Clustermanagerin Pharma','Danke, dass Du 2026 das Pharma Cluster mitgeprägt hast!',A+'co_managerin_pharma?id=48495','p-anita'],
-  ['Sarah Käch','Bristol Myers Squibb','danke','Clustermanagerin Pharma','Danke für Dein Engagement im Clustermanagement!',A+'tfznews-neuecoclustermanagerinpharma?id=51980','p-sarah'],
-  ['Hilmar Ehlert','','danke','Clustermanager Medical','Danke für Dein Engagement im Clustermanagement!','https://www.linkedin.com/feed/update/urn:li:activity:7532103485404749840','p-hilmar']
+  ['Saskia Knoll','tfz Team','neu','Event- und Officemanagerin','Schön, dass Du da bist! Herzlich willkommen im tfz-Team. Wir freuen uns auf viele gemeinsame Events mit Dir.','','p-saskia'],
+  ['Patrizia von Hettlingen','tfz Team','danke','Event- und Officemanagerin','Neun Jahre lang hast Du das tfz mit viel Herzblut mitgeprägt und unzählige Events möglich gemacht. Vielen Dank für Deinen grossartigen Einsatz und alles Gute für Deinen neuen Weg!','','patrizia'],
+  ['Thomas Meier','InfoGuard','neu','Vorstandsmitglied','Herzlich willkommen im Vorstand! Danke, dass Du Deine Erfahrung ins tfz einbringst.',A+'tfzneuevorstandsmitglieder26?id=49914','p-thomas'],
+  ['Beat Vanza','Siemens Smart Infrastructure','neu','Vorstandsmitglied','Herzlich willkommen im Vorstand! Danke, dass Du Deine Erfahrung ins tfz einbringst.',A+'tfzneuevorstandsmitglieder26?id=49914','p-beat'],
+  ['Cornelia Gnädinger','Sanofi','neu','Clustermanagerin Pharma','Herzlich willkommen im Clustermanagement! Danke, dass Du das Pharma Cluster mitgestaltest.',A+'tfznews-neuecoclustermanagerinpharma?id=51980','p-cornelia'],
+  ['Christian Keller','SHL Medical','neu','Clustermanager Medical','Herzlich willkommen im Clustermanagement! Danke, dass Du das Medical Cluster mitgestaltest.',A+'nov26-tfznews-neuerclustermanagermedical?id=52971','p-christian'],
+  ['Anita Schnyder','Vertex Pharmaceuticals','danke','Clustermanagerin Pharma','Vielen Dank für Deinen sehr geschätzten Einsatz im Clustermanagement des Pharma Clusters. Du hast das tfz mit Deinem Engagement bereichert. Alles Gute!',A+'co_managerin_pharma?id=48495','p-anita'],
+  ['Sarah Käch','Bristol Myers Squibb','danke','Clustermanagerin Pharma','Vielen Dank für Deinen sehr geschätzten Einsatz im Clustermanagement des Pharma Clusters. Du hast das tfz mit Deinem Engagement bereichert. Alles Gute!',A+'tfznews-neuecoclustermanagerinpharma?id=51980','p-sarah'],
+  ['Hilmar Ehlert','','danke','Clustermanager Medical','Vielen Dank für Deinen sehr geschätzten Einsatz im Clustermanagement des Medical Clusters. Du hast das tfz mit Deinem Engagement bereichert. Alles Gute!','https://www.linkedin.com/feed/update/urn:li:activity:7532103485404749840','p-hilmar']
 ];
 const SPONSORS = [
   {"t": "Zuger Kantonalbank", "img": "s-zugerkb.png", "d": "tfz Enabler", "txt": "Als tfz Enabler macht die Zuger Kantonalbank vieles erst möglich. Danke für Euer Vertrauen und die starke Partnerschaft.", "link": "https://www.zugerkb.ch/"},
@@ -269,7 +269,7 @@ const BASE = [
   {k:'gross', t:'Zuger Innovationstag 2026', d:'15. September 2026 · ICC von Siemens · ausverkauft', txt:'«Predictive World: the Impact». KI, die Ernten steuert, Bauteile, die vor ihrem eigenen Ausfall warnen, und Sprachmodelle mit überraschender emotionaler Intelligenz.', img:'zit-vr', link:A+'zugerinnovationstag2026?id=51688'},
   ...EVENTS.map(([f,t,iso,l,img]) => ({k: f==='tfz Network Breakfast' ? 'breakfast' : 'insights', t, d:f+' · '+dat(iso), img, link: l ? A+l : ''})),
   ...MEM.map(([t,c,l,img]) => ({k:'mitglied', t, d:(c==='Netzwerkpartner' ? 'Neuer Netzwerkpartner 2026' : 'Neues Mitglied 2026 · '+c), txt: c==='Netzwerkpartner' ? 'Schön, dass wir zusammenarbeiten!' : 'Herzlich willkommen im tfz!', img, logo:true, link: l ? A+l : ''})),
-  ...PEOPLE.map(([t,f,z,fn,txt,link,img]) => ({k:'mensch', t, d:(z==='neu'?'Neu: ':'Danke: ')+fn+(f?', '+f:''), txt, link, img})),
+  ...PEOPLE.map(([t,f,z,fn,txt,link,img]) => ({k:'mensch', t, d:(z==='neu'?'Willkommen · ':'Abschied · ')+fn+(f?', '+f:''), txt, link, img})),
   ...SPONSORS.map(p => ({k:'sponsor', logo:true, ...p}))
 ];
 
