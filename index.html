@@ -236,7 +236,25 @@ const PEOPLE = [
   ['Sarah Käch','Bristol Myers Squibb','danke','Clustermanagerin Pharma','Danke für Dein Engagement im Clustermanagement!',A+'tfznews-neuecoclustermanagerinpharma?id=51980'],
   ['Hilmar Ehlert','','danke','Clustermanager Medical','Danke für Dein Engagement im Clustermanagement!','https://www.linkedin.com/feed/update/urn:li:activity:7532103485404749840']
 ];
-const SPONSORS = []; // {t:'Name', txt:'Dankeschön', img:'logo.png', link:''}
+const SPONSORS = [
+  {"t": "Zuger Kantonalbank", "d": "tfz Enabler", "txt": "Als tfz Enabler macht die Zuger Kantonalbank vieles erst möglich. Danke für Euer Vertrauen und die starke Partnerschaft.", "link": "https://www.zugerkb.ch/"},
+  {"t": "Jörg Lienert AG", "d": "tfz Developer", "txt": "Danke, dass Ihr als tfz Developer die Weiterentwicklung des tfz begleitet und unterstützt.", "link": "https://joerg-lienert.ch/"},
+  {"t": "CSEM", "d": "tfz Technologiepartner", "txt": "Danke für Eure Expertise und die Begeisterung für Technologie, die Ihr als Technologiepartner ins Netzwerk tragt.", "link": "https://www.csem.ch/en/"},
+  {"t": "Hegglin Group AG", "d": "Ressourcensponsor", "txt": "Danke für Eure Unterstützung mit Ressourcen, die im Hintergrund vieles möglich macht.", "link": "https://hegglingroup.ch/de"},
+  {"t": "ConSol", "d": "Ressourcensponsor", "txt": "Danke für Eure Unterstützung, unter anderem für die Geschenke an unsere Referentinnen und Referenten.", "link": "https://consol.ch/"},
+  {"t": "Siemens Schweiz AG", "d": "Eventsponsor", "txt": "Danke für die Gastfreundschaft im ICC beim Zuger Innovationstag und Eure Unterstützung als Eventsponsor.", "link": "https://www.siemens.com/de-ch/"},
+  {"t": "Gemeinde Steinhausen", "d": "Eventsponsor", "txt": "Danke für die Unterstützung des Zuger JungUnternehmerpreises, der 2026 im Gemeindesaal Steinhausen über 300 Gäste begeistert hat.", "link": "https://www.zg.ch/behoerden/gemeinden/steinhausen"},
+  {"t": "Gemeinde Cham", "d": "Eventsponsor", "txt": "Danke für Eure Unterstützung als Eventsponsor. Ohne Euch wären unsere Events nicht in dieser Form möglich.", "link": "https://www.cham.ch/"},
+  {"t": "WWZ AG", "d": "Eventsponsor", "txt": "Danke, dass Ihr 2026 an unserer Seite wart und unsere Events mitgetragen habt.", "link": "https://www.wwz.ch/de/"},
+  {"t": "BusinessPark Zug", "d": "Eventsponsor", "txt": "Danke für Euer Engagement als Eventsponsor und dafür, dass Ihr Begegnungen im Netzwerk möglich macht.", "link": "https://businessparkzug.ch/"},
+  {"t": "Kanton Zug", "d": "Unterstützer", "txt": "Danke für die Unterstützung, die dem Wissens- und Technologietransfer im Kanton Rückenwind gibt.", "link": "https://zg.ch/de"},
+  {"t": "ITZ Innovationstransfer Zentralschweiz", "d": "Eventsponsor", "txt": "Danke, dass Ihr 2026 an unserer Seite wart und unsere Events mitgetragen habt.", "link": "https://www.itz.ch/"},
+  {"t": "Stadt Zug", "d": "Eventsponsor", "txt": "Danke für Eure Unterstützung als Eventsponsor. Ohne Euch wären unsere Events nicht in dieser Form möglich.", "link": "https://stadtzug.ch/de"},
+  {"t": "Interpharma", "d": "Eventpartner", "txt": "Danke für die Zusammenarbeit als Eventpartner und den gemeinsamen Einsatz für den Life-Science-Standort Schweiz.", "link": "https://www.interpharma.ch/"},
+  {"t": "Altorfer Engineering", "d": "Eventsponsor", "txt": "Neu im tfz und gleich als Eventsponsor dabei: Danke für Euer Engagement!", "link": "https://aengineering.ch/"},
+  {"t": "Gemeinde Risch", "d": "Eventsponsor", "txt": "Danke für Euer Engagement als Eventsponsor und dafür, dass Ihr Begegnungen im Netzwerk möglich macht.", "link": "https://onlineschalter.rischrotkreuz.ch/willkommen"},
+  {"t": "Digital & AI Community", "d": "Eventsponsor", "txt": "Danke für Eure Unterstützung als Eventsponsor. Ohne Euch wären unsere Events nicht in dieser Form möglich.", "link": "https://www.ai-community.ch/"}
+];
 
 const BASE = [
   {k:'gross', t:'tfz Start-Up Insights 2026', d:'28. Januar 2026 · Fokus Robotik', txt:'Internationale Start-ups trafen auf etablierte Expertinnen und Experten und Gäste aus der Region, um den Technologietransfer aktiv voranzutreiben.', img:'sui-robotik', link:A+'start-up2026?id=48279'},
@@ -246,7 +264,7 @@ const BASE = [
   ...EVENTS.map(([f,t,iso,l,img]) => ({k: f==='tfz Network Breakfast' ? 'breakfast' : 'insights', t, d:f+' · '+dat(iso), img, link: l ? A+l : ''})),
   ...MEM.map(([t,c,l,img]) => ({k:'mitglied', t, d:(c==='Netzwerkpartner' ? 'Neuer Netzwerkpartner 2026' : 'Neues Mitglied 2026 · '+c), txt: c==='Netzwerkpartner' ? 'Schön, dass wir zusammenarbeiten!' : 'Herzlich willkommen im tfz!', img, logo:true, link: l ? A+l : ''})),
   ...PEOPLE.map(([t,f,z,fn,txt,link,img]) => ({k:'mensch', t, d:(z==='neu'?'Neu: ':'Danke: ')+fn+(f?', '+f:''), txt, link, img})),
-  ...SPONSORS.map(p => ({k:'sponsor', d:'Sponsor 2026', logo:true, ...p}))
+  ...SPONSORS.map(p => ({k:'sponsor', logo:true, ...p}))
 ];
 
 const GAL = [
@@ -342,7 +360,7 @@ const STAR = {k:'wunsch', t:'1\'308 tfz\'ler', d:'Die tfz-Community 2026', txt:'
 function show(n, idx){
   const v = KINDS[n.k];
   const src = n.img ? 'img/'+(n.img.includes('.')?n.img:n.img+'.jpg') : '';
-  const lnk = /^https:\/\//.test(n.link||'') ? `<p><a class="btn" href="${esc(n.link)}" target="_blank" rel="noopener">${n.link.includes('linkedin')?'Zum Beitrag':'Zum Artikel'}</a></p>` : '';
+  const lnk = /^https:\/\//.test(n.link||'') ? `<p><a class="btn" href="${esc(n.link)}" target="_blank" rel="noopener">${n.k==='sponsor'?'Zur Website':n.link.includes('linkedin')?'Zum Beitrag':'Zum Artikel'}</a></p>` : '';
   card.innerHTML = `<button class="x" aria-label="Schliessen">×</button>${src?`<img src="${esc(src)}" alt=""${n.logo?' class="logo-img"':''}>`:''}
     <div class="in">
     <h3>${n.k==='wunsch'&&n!==STAR?'«'+esc(n.t)+'»':esc(n.t)}</h3>${n.d?`<p class="meta">${esc(n.d)}</p>`:''}${n.txt?`<p>${esc(n.txt)}</p>`:''}${lnk}</div>`;
