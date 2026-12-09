@@ -58,12 +58,13 @@ const MEM = [
   ['Voicy','Pre-Selected','','m-voicy.png'],
   ['Wealthior Group','Pre-Selected','','m-wealthior.png'],
   ['Coorpix','Start-Up','','m-coorpix.png'],
-  ['Zug Alliance','Netzwerkpartner','dec26-tfznews-zugalliancevzdi?id=53143','m-zugalliance.png'],
-  ['VzDI, Verein zur Dekarbonisierung der Industrie','Netzwerkpartner','dec26-tfznews-zugalliancevzdi?id=53143','m-vzdi.png'],
-  ['Handelskammer Schweiz-Österreich-Liechtenstein','Netzwerkpartner','','m-hk-ch-at-li.png'],
-  ['Handelskammer Finnland-Schweiz','Netzwerkpartner','','m-hk-fi-ch.png'],
-  ['Hightech Zentrum Aargau','Netzwerkpartner','','m-hightech.png'],
-  ['Smart-Up HSLU','Netzwerkpartner','','m-smartup.png']
+  ['Zug Alliance','Netzwerkpartner','https://zug-alliance.ch/','m-zugalliance.png'],
+  ['VzDI, Verein zur Dekarbonisierung der Industrie','Netzwerkpartner','https://www.vzdi.ch/','m-vzdi.png'],
+  ['Handelskammer Schweiz-Österreich-Liechtenstein','Netzwerkpartner','https://www.hk-schweiz.at/','m-hk-ch-at-li.png'],
+  ['Handelskammer Finnland-Schweiz','Netzwerkpartner','https://handelskammer-fin.ch/','m-hk-fi-ch.png'],
+  ['Hightech Zentrum Aargau','Netzwerkpartner','https://hightechzentrum.ch/','m-hightech.png'],
+  ['Smart-Up HSLU','Netzwerkpartner','https://www.hslu.ch/de-ch/hochschule-luzern/campus/smart-up/','m-smartup.png'],
+  ['Schwyz Next','Netzwerkpartner','https://schwyz-next.ch/','m-schwyznext.png']
 ];
 // [Name, Firma, Zugang/Abgang, Funktion, Text, Link, Foto]
 const PEOPLE = [
@@ -91,7 +92,7 @@ const SPONSORS = [
   {"t": "WWZ AG", "img": "s-wwz.png", "d": "Eventsponsor", "txt": "Danke, dass Ihr 2026 an unserer Seite wart und unsere Events mitgetragen habt.", "link": "https://www.wwz.ch/de/"},
   {"t": "BusinessPark Zug", "img": "s-businesspark.png", "d": "Eventsponsor", "txt": "Danke für Euer Engagement als Eventsponsor und dafür, dass Ihr Begegnungen im Netzwerk möglich macht.", "link": "https://businessparkzug.ch/"},
   {"t": "Kanton Zug", "img": "s-kantonzug.png", "d": "Unterstützer", "txt": "Danke für die Unterstützung, die dem Wissens- und Technologietransfer im Kanton Rückenwind gibt.", "link": "https://zg.ch/de"},
-  {"t": "ITZ Innovationstransfer Zentralschweiz", "img": "s-itz.png", "d": "Eventsponsor", "txt": "Danke, dass Ihr 2026 an unserer Seite wart und unsere Events mitgetragen habt.", "link": "https://www.itz.ch/"},
+  {"t": "ITZ Innovationstransfer Zentralschweiz", "img": "s-itz.png", "d": "Eventsponsor und neuer Netzwerkpartner", "txt": "Danke, dass Ihr 2026 an unserer Seite wart und unsere Events mitgetragen habt.", "link": "https://www.itz.ch/"},
   {"t": "Stadt Zug", "img": "s-stadtzug.png", "d": "Eventsponsor", "txt": "Danke für Eure Unterstützung als Eventsponsor. Ohne Euch wären unsere Events nicht in dieser Form möglich.", "link": "https://stadtzug.ch/de"},
   {"t": "Interpharma", "img": "s-interpharma.png", "d": "Eventpartner", "txt": "Danke für die Zusammenarbeit als Eventpartner und den gemeinsamen Einsatz für den Life-Science-Standort Schweiz.", "link": "https://www.interpharma.ch/"},
   {"t": "Altorfer Engineering", "img": "s-altorfer.png", "d": "Eventsponsor", "txt": "Neu im tfz und gleich als Eventsponsor dabei: Danke für Euer Engagement!", "link": "https://aengineering.ch/"},
@@ -104,8 +105,8 @@ const BASE = [
   {k:'gross', t:'Zuger JungUnternehmerpreis 2026', d:'31. März 2026 · Gemeindesaal Steinhausen', txt:'Über 300 Gäste machten den Abend zum Rekord und feierten acht mutige Start-ups. Gewonnen hat 3D Nexum.', img:'jup-sieger', link:A+'zugerjup2026?id=48673'},
   {k:'gross', t:'tfz Innovation Inside Pharma', d:'3. September 2026', txt:'«Life-Science Standort Schweiz: Exzellenz sichern oder Erosion zulassen?» Ein ungeschönter Blick auf globale Bedrohungen und auf das grosse Potenzial heimischer Innovationen.', img:'iip', link:A+'tfzinnovationinsidepharma26?id=51544'},
   {k:'gross', t:'Zuger Innovationstag 2026', d:'15. September 2026 · ICC von Siemens · ausverkauft', txt:'«Predictive World: the Impact». KI, die Ernten steuert, Bauteile, die vor ihrem eigenen Ausfall warnen, und Sprachmodelle mit überraschender emotionaler Intelligenz.', img:'zit-vr', link:A+'zugerinnovationstag2026?id=51688'},
-  ...EVENTS.map(([f,t,iso,l,img]) => ({k: f==='tfz Network Breakfast' ? 'breakfast' : 'insights', t, d:f+' · '+dat(iso), img, link: l ? A+l : ''})),
-  ...MEM.map(([t,c,l,img]) => ({k:'mitglied', t, d:(c==='Netzwerkpartner' ? 'Neuer Netzwerkpartner 2026' : 'Neues Mitglied 2026 · '+c), txt: c==='Netzwerkpartner' ? 'Schön, dass wir zusammenarbeiten!' : 'Herzlich willkommen im tfz!', img, logo:true, link: l ? A+l : ''})),
+  ...EVENTS.map(([f,t,iso,l,img]) => ({k: f==='tfz Network Breakfast' ? 'breakfast' : 'insights', t, d:f+' · '+dat(iso), img, link: l ? (/^https:/.test(l) ? l : A+l) : ''})),
+  ...MEM.map(([t,c,l,img]) => ({k:'mitglied', t, d:(c==='Netzwerkpartner' ? 'Neuer Netzwerkpartner 2026' : 'Neues Mitglied 2026 · '+c), txt: c==='Netzwerkpartner' ? 'Schön, dass wir zusammenarbeiten!' : 'Herzlich willkommen im tfz!', img, logo:true, link: l ? (/^https:/.test(l) ? l : A+l) : ''})),
   ...PEOPLE.map(([t,f,z,fn,txt,link,img]) => ({k:'mensch', t, d:(z==='neu'?'Willkommen · ':'Abschied · ')+fn+(f?', '+f:''), txt, link, img})),
   ...SPONSORS.map(p => ({k:'sponsor', logo:true, ...p}))
 ];
@@ -203,7 +204,7 @@ const STAR = {k:'wunsch', t:'Die tfz-Community 2026', d:'', txt:'Dutzende tfz-Ev
 function show(n, idx){
   const v = KINDS[n.k];
   const src = n.img ? 'img/'+(n.img.includes('.')?n.img:n.img+'.jpg') : '';
-  const lnk = /^https:\/\//.test(n.link||'') ? `<p><a class="btn" href="${esc(n.link)}" target="_blank" rel="noopener">${n.k==='sponsor'?'Zur Website':n.link.includes('linkedin')?'Zum Beitrag':'Zum Artikel'}</a></p>` : '';
+  const lnk = /^https:\/\//.test(n.link||'') ? `<p><a class="btn" href="${esc(n.link)}" target="_blank" rel="noopener">${n.link.includes('linkedin')?'Zum Beitrag':n.link.includes('tfz.ch/de/artikel')?'Zum Artikel':'Zur Website'}</a></p>` : '';
   card.innerHTML = `<button class="x" aria-label="Schliessen">×</button>${src?`<img src="${esc(src)}" alt=""${n.logo?' class="logo-img"':''}>`:''}
     <div class="in">
     ${n.k==='wunsch'&&n!==STAR?'<p class="pre">Ich wünsche dem tfz-Netzwerk …</p>':''}<h3>${n.k==='wunsch'&&n!==STAR?'«'+esc(n.t)+'»':esc(n.t)}</h3>${n.d?`<p class="meta">${esc(n.d)}</p>`:''}${n.txt?`<p>${esc(n.txt)}</p>`:''}${lnk}</div>`;
